@@ -222,12 +222,12 @@ def dfs_search(start, goal, obstacles): # start eh o ponto inicial, goal eh o ob
 
     while stack:                                # continua enquanto ainda tem posicoes para explorar na pilha
         current = stack.pop()                   # pega o ultimo elemento da pilha (no caso aquele que esta no topo) como posicao atual
-        current_key = (current.x, current.y)    # forma a chave atual com base nos valores x e y da posicao atual
+        current_pos = (current.x, current.y)    # forma a chave atual com base nos valores x e y da posicao atual
 
-        if current_key in visited:          # se a posicao atual ja foi visitada
+        if current_pos in visited:          # se a posicao atual ja foi visitada
             continue                        # faz um "break parcial" pois para essa iteracao do codigo e vai para a proxima
-        
-        visited.add(current_key)            # se a iteracao nao foi interrompida significa que a posicao esta sendfo visitada agora e adicionada na lista de visitados
+        else:
+            visited.add(current_pos)            # se a iteracao nao foi interrompida significa que a posicao esta sendfo visitada agora e adicionada na lista de visitados
 
         if current == goal:                                 # se a posicao atual for igual a posicao alvo
             path = []                                       # cria o vetor de caminho
@@ -246,7 +246,7 @@ def dfs_search(start, goal, obstacles): # start eh o ponto inicial, goal eh o ob
                     parent[neighbor_key] = current                                                                  # registra current como pai do vizinho
                     stack.append(neighbor)                                                                          # empilha o vizinho para explorar futuramente
 
-    return []       # se a pilha estiver vazia nao tem caminho encontrado entao retorna lista vazia
+    return []       # se a pilha estiver vazia nao tem caminho encontrado
 
 # algoritmo de busca por largura (usa uma fila)
 def bfs_search(start, goal, obstacles): # start eh o ponto inicial, goal eh o objetivo e obstacles sao os obstaculos
